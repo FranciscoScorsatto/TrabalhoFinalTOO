@@ -99,7 +99,7 @@ State atende à exigência de incluir Factory e/ou State. Strategy será o padr�
 Cada etapa será discutida e implementada passo a passo antes do commit correspondente. A interface gráfica e integrações reais de pagamento e envio de mensagens ficam fora da primeira versão.
 
 ## Testes e demonstração planejados
-
+1
 Os cenários abaixo serão implementados em scripts de teste ou demonstrações práticas, conforme a estrutura final do projeto:
 
 - Encontrar uma viagem direta entre duas cidades do mesmo eixo e não oferecer uma combinação de eixos como se fosse uma única viagem direta.
@@ -125,7 +125,7 @@ Esta seção será atualizada durante e após o desenvolvimento, com a experiên
 ## Declaração de Uso de IA
 
 - **Ferramenta e modelo:** ChatGPT/Codex, modelo GPT-6 indicado pelo ambiente de trabalho.
-- **Uso neste estágio:** apoio para interpretar os requisitos do enunciado, organizar as regras de negócio e estruturar esta proposta de README e roteiro. Não foi gerado código nesta etapa.
+- **Uso neste estágio:** apoio para interpretar os requisitos do enunciado, organizar as regras de negócio e estruturar esta proposta de README e roteiro.
 - **Aprendizado com o uso:** a ferramenta ajudou a transformar a ideia em regras e etapas verificáveis. Aprendizado na arquitetura e organização do projeto, no estudo de diferentes padrões de projetos e qual o melhor para essa aplicação.
 
 ## Execução e testes
