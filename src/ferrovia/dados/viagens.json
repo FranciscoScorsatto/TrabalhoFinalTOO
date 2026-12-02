@@ -1,0 +1,30 @@
+[
+  {
+    "origem": "Passo Fundo",
+    "destino": "Santa Maria",
+    "partida": "2027-03-15T08:00:00",
+    "chegada": "2027-03-15T13:30:00",
+    "distancia_km": 300,
+    "tarifas": {
+      "econômica": "75.00",
+      "executiva": "120.00"
+    },
+    "assentos": [
+      {
+        "identificacao": "E01",
+        "classe": "econômica",
+        "reservado": false
+      },
+      {
+        "identificacao": "E02",
+        "classe": "econômica",
+        "reservado": false
+      },
+      {
+        "identificacao": "X01",
+        "classe": "executiva",
+        "reservado": false
+      }
+    ]
+  }
+]

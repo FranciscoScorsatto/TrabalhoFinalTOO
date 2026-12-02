@@ -65,6 +65,7 @@ A estrutura abaixo é uma proposta inicial e será detalhada durante a implement
 | `Corredor` | Organiza cidades e conexões de um dos eixos ferroviários. |
 | `Viagem` | Representa uma oferta com origem, destino, horários, classes e assentos disponíveis. |
 | `Assento` | Representa o lugar e sua disponibilidade em uma viagem. |
+| `CadastroViagens` | Mantém as viagens cadastradas e restringe o cadastro ao perfil de Tráfego. |
 | `Passagem` | Registra cliente titular, viagem, assento, classe, valor e estado atual. |
 | `Pagamento` | Registra o resultado de uma operação de pagamento ou reembolso simulado. |
 | `EstrategiaTarifa` e implementações | Calculam o preço conforme a distância e a classe escolhida. |
@@ -88,8 +89,8 @@ State atende à exigência de incluir Factory e/ou State. Strategy será o padr�
 
 1. **Preparação do repositório:** confirmar com a turma que o tema não se repete, criar a estrutura Python e registrar a ideia inicial.
 2. **Domínio e perfis:** modelar pessoas, clientes, atendentes, operadores de Tráfego, corredores, viagens, classes e assentos.
-3. **Cadastro de viagens:** permitir ao perfil de Tráfego cadastrar viagens, horários, classes e assentos; preparar também dados fictícios para demonstração.
-4. **Busca de viagens:** implementar pesquisa por origem, destino e data, com disponibilidade por classe e assento.
+3. **Cadastro de viagens:** permitir ao perfil de Tráfego cadastrar viagens, horários, classes e assentos; preparar também dados fictícios para demonstração. (Implementado inicialmente.)
+4. **Busca de viagens:** implementar pesquisa por origem, destino e data, com disponibilidade por classe e assento. (Busca direta implementada.)
 5. **Compra:** registrar o cliente titular, escolher classe e assento, simular pagamento e emitir a passagem vinculada a ele.
 6. **Consulta, permissões e State:** consultar passagens conforme o perfil e implementar cancelamento e reembolso simulado, incluindo validação de titularidade e o limite de 12 horas.
 7. **Tarifas e Strategy:** calcular valores por distância e classe; aplicar o cálculo à compra e à remarcação.
@@ -130,4 +131,23 @@ Esta seção será atualizada durante e após o desenvolvimento, com a experiên
 
 ## Execução e testes
 
-O sistema ainda não foi implementado, portanto não há comandos de execução ou testes disponíveis. Esta seção será preenchida quando a estrutura Python e os scripts de demonstração forem criados.
+O sistema está em implementação. Já existem os modelos de pessoas, o cadastro de viagens e a busca direta por origem, destino e data. A busca ignora diferenças entre maiúsculas e minúsculas, lista primeiro as partidas mais cedo e não retorna viagens sem assentos livres. O cadastro aceita origem, destino, horários, distância, tarifas por classe e assentos. Os dados de demonstração ficam em `src/ferrovia/dados/viagens.json`; `criar_viagem_demo()` carrega a primeira viagem desse arquivo.
+
+Para usar a estrutura atual, abra o Python com `PYTHONPATH=src python` na raiz do repositório e execute:
+
+```python
+from datetime import date
+from ferrovia import CadastroViagens
+
+cadastro = CadastroViagens()
+cadastro.carregar_json("src/ferrovia/dados/viagens.json")
+print(cadastro.viagens)
+opcoes = cadastro.buscar("Passo Fundo", "Santa Maria", date(2027, 3, 15))
+for viagem in opcoes:
+    print(viagem.partida, viagem.chegada, viagem.classes_disponiveis)
+
+# Depois de cadastrar ou alterar viagens, salve-as novamente:
+cadastro.salvar_json("src/ferrovia/dados/viagens.json")
+```
+
+As instruções completas de instalação, execução e os cenários de demonstração serão atualizados nas próximas etapas.
