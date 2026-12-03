@@ -1,10 +1,10 @@
-"""Perfis de pessoas que interagem com o sistema ferroviário."""
+# Perfis de pessoas que interagem com o sistema ferroviário.
 
 from abc import ABC, abstractmethod
 
 
 class Pessoa(ABC):
-    """Abstração dos dados comuns aos perfis do sistema."""
+    # Abstração dos dados comuns aos perfis do sistema.
 
     def __init__(self, nome: str, documento: str, email: str, telefone: str) -> None:
         self.nome = nome
@@ -57,11 +57,11 @@ class Pessoa(ABC):
     @property
     @abstractmethod
     def perfil(self) -> str:
-        """Nome do perfil concreto da pessoa."""
+        raise NotImplementedError("A subclasse deve informar o perfil concreto.")
 
 
 class Cliente(Pessoa):
-    """Titular da passagem, com acesso às próprias compras."""
+    # Titular da passagem, com acesso às próprias compras.
 
     @property
     def perfil(self) -> str:
@@ -69,7 +69,7 @@ class Cliente(Pessoa):
 
 
 class Atendente(Pessoa):
-    """Perfil que realiza vendas e atendimento de passagens."""
+    # Perfil que realiza vendas e atendimento de passagens.
 
     @property
     def perfil(self) -> str:
@@ -77,7 +77,7 @@ class Atendente(Pessoa):
 
 
 class OperadorTrafego(Pessoa):
-    """Perfil que cadastra viagens e seus dados operacionais."""
+    # Perfil que cadastra viagens e seus dados operacionais.
 
     @property
     def perfil(self) -> str:

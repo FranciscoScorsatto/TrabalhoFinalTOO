@@ -91,17 +91,17 @@ State atende à exigência de incluir Factory e/ou State. Strategy será o padr�
 2. **Domínio e perfis:** modelar pessoas, clientes, atendentes, operadores de Tráfego, corredores, viagens, classes e assentos.
 3. **Cadastro de viagens:** permitir ao perfil de Tráfego cadastrar viagens, horários, classes e assentos; preparar também dados fictícios para demonstração. (Implementado inicialmente.)
 4. **Busca de viagens:** implementar pesquisa por origem, destino e data, com disponibilidade por classe e assento. (Busca direta implementada.)
-5. **Compra:** registrar o cliente titular, escolher classe e assento, simular pagamento e emitir a passagem vinculada a ele.
-6. **Consulta, permissões e State:** consultar passagens conforme o perfil e implementar cancelamento e reembolso simulado, incluindo validação de titularidade e o limite de 12 horas.
-7. **Tarifas e Strategy:** calcular valores por distância e classe; aplicar o cálculo à compra e à remarcação.
-8. **Remarcação e terminal:** permitir ao atendente escolher nova viagem, classe e assento, liberar o assento anterior, registrar a diferença de valor e organizar os menus.
+5. **Compra:** registrar o cliente titular, escolher classe e assento, simular pagamento e emitir a passagem vinculada a ele. (Compra individual implementada.)
+6. **Consulta, permissões e State:** consultar passagens conforme o perfil e implementar cancelamento e reembolso simulado, incluindo validação de titularidade e o limite de 12 horas. (Consulta e cancelamento implementados.)
+7. **Tarifas e Strategy:** calcular valores por distância e classe; aplicar o cálculo à compra e à remarcação. (Aplicado à compra e à remarcação.)
+8. **Remarcação e terminal:** permitir ao atendente escolher nova viagem, classe e assento, liberar o assento anterior, registrar a diferença de valor e organizar os menus. (Implementado.)
 9. **Documentação e apresentação:** completar instruções, demonstração, cenários de teste e histórico de commits.
 
 Cada etapa será discutida e implementada passo a passo antes do commit correspondente. A interface gráfica e integrações reais de pagamento e envio de mensagens ficam fora da primeira versão.
 
 ## Testes e demonstração planejados
-1
-Os cenários abaixo serão implementados em scripts de teste ou demonstrações práticas, conforme a estrutura final do projeto:
+
+Os cenários abaixo podem ser demonstrados pelo menu (`PYTHONPATH=src python -m ferrovia`) ou por chamadas diretas às classes. A execução é feita em memória e deve ser reiniciada para repetir o cenário com os assentos livres.
 
 - Encontrar uma viagem direta entre duas cidades do mesmo eixo e não oferecer uma combinação de eixos como se fosse uma única viagem direta.
 - Permitir que o perfil de Tráfego cadastre uma viagem com horários, classes e assentos; impedir que esse perfil realize venda ou cancelamento.
@@ -113,41 +113,33 @@ Os cenários abaixo serão implementados em scripts de teste ou demonstrações 
 - Conferir reembolso integral no cancelamento e cobrança adicional ou crédito simulado na remarcação.
 - Confirmar que uma passagem cancelada ou substituída não aceita operações incompatíveis com seu estado.
 
-O enunciado também pede instruções de execução e testes no README. Essas instruções serão completadas quando os comandos e scripts existirem; não há código implementado nesta etapa.
+Os valores esperados na viagem de demonstração são R$ 75,00 na classe econômica e R$ 120,00 na executiva. Eles vêm da distância de 300 km e das taxas configuradas em `src/ferrovia/dados/tarifas.json`.
 
 ## Detalhamento de Aprendizado
 
 Esta seção será atualizada durante e após o desenvolvimento, com a experiência real do aluno.
 
-- **Dificuldades encontradas:** preencher ao longo do projeto, incluindo desafios na implementação de State, Strategy e nas regras de remarcação.
-- **Como resolvi:** registrar as decisões, consultas e experimentos que ajudaram a superar cada dificuldade.
-- **Principal aprendizado:** resumir o que foi aprendido sobre POO, padrões e construção incremental do sistema.
+- **Dificuldades encontradas:** Minha pouca prática com Python dificultou a implementação de algumas funcionalidades e a compreensão de certos recursos da linguagem. Também tive dificuldade para definir a arquitetura do sistema, escolher padrões de projeto adequados e decidir como aplicá-los às regras de negócio.
+- **Como resolvi:** Consultei diferentes formas de estruturar um sistema orientado a objetos e analisei quais padrões se encaixavam melhor no projeto. A IA também me ajudou a compreender recursos da linguagem, revisar soluções e avaliar formas de aplicar os padrões State e Strategy. As decisões finais foram adaptadas ao contexto e às regras do sistema.
+- **Principal aprendizado:** Aprendi a aplicar os padrões State e Strategy em situações concretas, compreendi melhor conceitos de Programação Orientada a Objetos, como encapsulamento, herança e polimorfismo, e aperfeiçoei minha familiaridade com Python. Também aprendi que uma arquitetura precisa ser organizada a partir das responsabilidades e regras do domínio.
 
 ## Declaração de Uso de IA
 
 - **Ferramenta e modelo:** ChatGPT/Codex, modelo GPT-6 indicado pelo ambiente de trabalho.
-- **Uso neste estágio:** apoio para interpretar os requisitos do enunciado, organizar as regras de negócio e estruturar esta proposta de README e roteiro.
+- **Uso neste estágio:** Implementação de código e escrita no README
 - **Aprendizado com o uso:** a ferramenta ajudou a transformar a ideia em regras e etapas verificáveis. Aprendizado na arquitetura e organização do projeto, no estudo de diferentes padrões de projetos e qual o melhor para essa aplicação.
 
 ## Execução e testes
 
-O sistema está em implementação. Já existem os modelos de pessoas, o cadastro de viagens e a busca direta por origem, destino e data. A busca ignora diferenças entre maiúsculas e minúsculas, lista primeiro as partidas mais cedo e não retorna viagens sem assentos livres. O cadastro aceita origem, destino, horários, distância, tarifas por classe e assentos. Os dados de demonstração ficam em `src/ferrovia/dados/viagens.json`; `criar_viagem_demo()` carrega a primeira viagem desse arquivo.
+O sistema está funcional para a demonstração. Existem os modelos de pessoas, o cadastro de viagens, a busca direta, a compra, a consulta por perfil, o cancelamento, a remarcação e o menu de terminal. A busca ignora diferenças entre maiúsculas e minúsculas, lista primeiro as partidas mais cedo e não retorna viagens sem assentos livres. O cadastro aceita origem, destino, horários, distância, tarifas por classe e assentos. Os dados de demonstração ficam em `src/ferrovia/dados/viagens.json`; `criar_viagem_demo()` carrega a primeira viagem desse arquivo.
+
+Os valores por quilômetro usados pelas estratégias econômica e executiva são configuráveis em `src/ferrovia/dados/tarifas.json`.
 
 Para usar a estrutura atual, abra o Python com `PYTHONPATH=src python` na raiz do repositório e execute:
 
-```python
-from datetime import date
-from ferrovia import CadastroViagens
-
-cadastro = CadastroViagens()
-cadastro.carregar_json("src/ferrovia/dados/viagens.json")
-print(cadastro.viagens)
-opcoes = cadastro.buscar("Passo Fundo", "Santa Maria", date(2027, 3, 15))
-for viagem in opcoes:
-    print(viagem.partida, viagem.chegada, viagem.classes_disponiveis)
-
-# Depois de cadastrar ou alterar viagens, salve-as novamente:
-cadastro.salvar_json("src/ferrovia/dados/viagens.json")
+```bash
+PYTHONPATH=src python -m ferrovia
 ```
 
-As instruções completas de instalação, execução e os cenários de demonstração serão atualizados nas próximas etapas.
+O menu oferece busca, compra, consulta por documento, cancelamento, remarcação e cadastro de viagens pelo perfil de Tráfego (opção 6). No primeiro cadastro, informe os dados do operador. Para cada viagem, informe partida e chegada como `AAAA-MM-DD HH:MM`, distância, tarifa por classe e assentos separados por vírgula; deixe tarifa vazia para não oferecer uma classe. O sistema valida e salva cada nova viagem em `src/ferrovia/dados/viagens.json`. A remarcação exige pelo menos 12 horas até a partida original, encerra a passagem anterior e emite outra; a diferença positiva é uma cobrança adicional simulada e a negativa é registrada como crédito. Compra e remarcação usam o cálculo Strategy configurado em `tarifas.json`. As passagens e reservas feitas no terminal permanecem em memória e são perdidas ao encerrar o programa; o JSON incluído fornece as viagens de demonstração.
+
